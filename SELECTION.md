@@ -6,8 +6,7 @@ Chosen paper: Cori, "Tuning the Frequency of Periodic Data Movements over Hybrid
 
 Speed rule (Harsh, 1 Dec): at most 2 candidates, take the first that passes the feasibility gate with pip or npm code, public data and a primary experiment under 30 minutes on a CPU.
 
-- Pre-screen: there is no file at `tracker/eligibility/ada-gavrilovska-georgia-tech.json` (checked 2026-12-01; that folder holds 10 files, none for her). Nothing to verify.
-- Considered first: the paper on Harsh's sheet. She did not name or offer a paper.
+- Considered first: the paper on the initial candidate list. She did not name or offer a paper.
 - Second: the arXiv author query `au:Gavrilovska` returned 28 entries, 20 of them hers (the other 8 are by Liljana Gavrilovska). Judged by title and arXiv comment only (not scored), most target persistent or computational memory, GPU inference, XR or cloud gaming, or secure computation, and none of those fits a CPU-only laptop. I grepped the arXiv source bundles of 8 of the 20 for code links and took the first whose code is a CPU-only Python simulator.
 
 ## Candidate 1: Client Availability in Federated Learning: It Matters!
