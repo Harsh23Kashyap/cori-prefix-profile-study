@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>Cori with a 10% reuse profile: an independent study</title>
+  <meta name="description" content="Does Cori's migration-period tuner still land near the best period when its reuse histogram comes from only the first 10% of a memory trace? A simulation study on 6 traces.">
+  <script type="module" crossorigin src="/cori-prefix-profile-study/assets/main-BuWswnmO.js"></script>
+  <link rel="stylesheet" crossorigin href="/cori-prefix-profile-study/assets/main-DgQCt_Pn.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <p class="study-line">Independent study of Cori, a period tuner for tiered memory (IPDPS 2021)</p>
+  </header>
+  <main id="main">
+    <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+    <div id="error" class="error" hidden>
+      <p>The saved results could not be loaded. The page needs <code>data.json</code> from the same folder. Check the connection and try again.</p>
+      <button id="retry" type="button">Retry</button>
+    </div>
+    <div id="app">
+      <section class="first" aria-labelledby="title">
+        <div class="lede">
+          <h1 id="title">Can Cori pick its migration period from the first 10% of a trace?</h1>
+          <p class="question">Cori sets how often a two-tier memory moves pages from a reuse histogram of the whole trace. We built that histogram from the first 10% of the requests instead.</p>
+          <h2 class="setting">Primary result: 6 traces, both schedulers</h2>
+          <p class="finding">A tie within the sealed margin of plus or minus 5 points. The prefix arm's slowdown from the reference best was 2.16 points lower than full-trace Cori's on average, with a 90% interval from minus 4.89 to plus 0.57. The tie is narrow: 2 of 12 units carry the negative mean.</p>
+          <h2 class="setting">Control: full-trace Cori on the same 12 units</h2>
+          <p>Full-trace Cori ended a mean 2.77% above the reference best, the prefix arm 0.60%.</p>
+          <p class="action-row"><a class="action" href="#bench">Inspect the 12 cases</a></p>
+        </div>
+        <figure class="saved-case" aria-labelledby="saved-title">
+          <h2 id="saved-title" class="figure-title">Saved case: <span class="trace">cpd_<wbr>10000</span>, predictive scheduler</h2>
+          <div id="saved-comb" class="comb-slot"></div>
+          <figcaption>The full-trace dominant reuse of 35,650 requests puts even the first candidate far right of the reference best of 3,000, and full-trace Cori ends 15.42% above that best. The prefix dominant reuse of 2,043 ends 0.63% above it.</figcaption>
+        </figure>
+      </section>
+
+      <section class="statements" aria-label="What this study did">
+        <dl class="pair-list">
+          <dt>Replicated</dt>
+          <dd>The paper's tuning comparison on a 2-trace development slice, with a simulator written fresh.</dd>
+          <dt>Extended and measured</dt>
+          <dd>A 10% reuse profile against full-trace Cori on 6 traces, under a sealed protocol.</dd>
+          <dt>The application</dt>
+          <dd>Pick a unit, read both arms' combs and values, compare it with another and export the pair.</dd>
+        </dl>
+      </section>
+
+      <div class="halves">
+        <article class="half" aria-labelledby="paper-title">
+          <h2 id="paper-title">The paper</h2>
+          <h3>What it set out to do</h3>
+          <p>A two-tier memory keeps hot pages in fast DRAM and moves pages between the tiers once per period. Earlier systems fixed the period empirically, with choices four orders of magnitude apart. Cori derives it from the application's data reuse, so tuning takes few trials.</p>
+          <h3>Its method in plain terms</h3>
+          <ol class="steps">
+            <li>Profile once: a histogram of how many requests pass between two uses of a page.</li>
+            <li>Take the dominant reuse (DR), an average that leans toward short reuses.</li>
+            <li>Try DR, 2 DR, 3 DR and so on up to half the run, and keep the best.</li>
+          </ol>
+          <h3>What we reproduced: 2-trace development slice</h3>
+          <p>Our simulator matched a private Python 3 port of the authors' simulator in 12 of 12 slice cases. On backprop and hotspot the paper's ordering held: mean trials Cori 3.75, base-right 18.5, base-random 23.05, base-left 28.0, against the paper's 5 for Cori and 25 across baselines. Cori's slowdown at its own trial count was 2.69%, against the paper's 3%. The slice checks fidelity on 2 of the paper's 9 traces and does not reproduce the full evaluation.</p>
+        </article>
+
+        <article class="half ours" aria-labelledby="ours-title">
+          <h2 id="ours-title">Our extension: a 10% reuse profile</h2>
+          <p>The prefix arm builds the histogram from the first 10% of the requests, then tunes on the full trace. A shorter profile should give a smaller dominant reuse and a finer comb.</p>
+          <h3>Primary endpoint: 6 traces, 12 units</h3>
+          <figure class="strip-figure">
+            <div id="strip" class="strip-slot"></div>
+            <figcaption>Prefix minus full-trace slowdown from the reference best, in points, so dots left of zero favour the prefix. The band is the tie margin and the bar the 90% interval of the mean. Filled dots are the predictive scheduler, rings the reactive one.</figcaption>
+          </figure>
+          <p>10 of the 12 units differ by at most 0.85 points. The 2 below carry the negative mean.</p>
+          <h3>Where the mean comes from: predictive scheduler, 2 units</h3>
+          <p><span class="trace">cpd_<wbr>10000</span> (minus 14.79 points) and <span class="trace">pennant_<wbr>leblanc</span> (minus 10.31), where full-trace Cori ended 15.42% and 10.53% above the reference best.</p>
+        </article>
+      </div>
+
+      <section id="bench" class="bench" aria-labelledby="bench-title">
+        <h2 id="bench-title">Case bench: 12 units</h2>
+        <p class="bench-intro">Pick a unit. Arrow keys move through the list.</p>
+        <div class="bench-grid">
+          <div class="case-list" id="case-list"></div>
+          <div class="sheet" id="sheet"><div id="sheet-head" aria-live="polite"></div><div class="comb-slot" id="sheet-comb"></div><div id="sheet-body"></div></div>
+          <div class="side">
+            <div class="compare-box">
+              <label for="compare-with">Compare with</label>
+              <select id="compare-with"></select>
+              <div id="compare"></div>
+            </div>
+            <div class="tools">
+              <div class="playback" id="playback">
+                <button id="play" type="button" class="secondary">Step through</button>
+                <button id="pause" type="button" class="secondary" disabled>Pause</button>
+                <button id="reset" type="button" class="secondary">Reset</button>
+                <p class="meta">Step-through: <span id="playstate">paused</span></p>
+              </div>
+              <button id="export" type="button" class="primary">Export this comparison</button>
+              <p class="meta">A JSON file with both units' values, the data sha256 and the claim ids, checked by <code>website/tools/check_export.py</code>.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="more" aria-labelledby="more-title">
+        <h2 id="more-title">Details</h2>
+        <details id="application">
+          <summary>How the case bench works</summary>
+          <div class="body">
+            <p>Each of the 6 traces runs with the predictive and the reactive scheduler, which gives 12 units. A comb shows every candidate period an arm tries, from its dominant reuse up to half the trace, one per distinct period count. The filled dot is the candidate with the lowest runtime, and its position in the comb is the trial count. The dashed notch is the reference best on the 1,000-request grid, which neither arm can change.</p>
+            <p>The values come from <code>data.json</code>, which the build writes only from validated results and checks against claim C16.</p>
+          </div>
+        </details>
+        <details id="extension">
+          <summary>Extension design and checks</summary>
+          <div class="body">
+            <p>Treatment: the reuse histogram from the first 10% of the requests. Control: full-trace Cori with the same simulator, schedulers, candidate rule, trial rule and reference grid. Endpoint: the mean over 6 traces of the prefix minus full-trace slowdown from the reference best, with a tie margin of plus or minus 5 points, sealed before the run.</p>
+            <h3>Predictive scheduler: <span class="trace">cpd_<wbr>10000</span> and <span class="trace">pennant_<wbr>leblanc</span></h3>
+            <p>The full-trace dominant reuse was 35,650 and 11,738 requests. The prefix dominant reuse was 2,043 and 1,553 requests, which gives a finer candidate grid.</p>
+            <h3>Mechanism check: 12 units</h3>
+            <p>The prefix dominant reuse was lower on 10 of 12 units and higher on both <span class="trace">bfs_<wbr>128k</span> units (3,947 against 2,495 requests). The Spearman correlation between the trial ratio and the inverse dominant-reuse ratio was 0.67, so the check passes.</p>
+            <h3>What the prefix cost: 12 units</h3>
+            <p>A mean of 10.67 trials against 7.83 for full-trace Cori: more on 8 of 12 units, the same on 1 and fewer on 3. It also moved more pages, 202% of the footprint in page pairs against 157%.</p>
+          </div>
+        </details>
+        <details id="reproduction">
+          <summary>Reproduction detail</summary>
+          <div class="body">
+            <p>The simulator was written fresh from the paper and compared with a private Python 3 port of the authors' unlicensed code: 12 of 12 slice cases identical. The development slice, backprop and hotspot, is not part of the 6-trace cohort.</p>
+          </div>
+        </details>
+        <details id="methods">
+          <summary>Methods and limits</summary>
+          <div class="body">
+            <h3>Scope</h3>
+            <p>6 of the paper's 9 traces, one capacity split (20% fast memory), one platform and one prefix length (10%), in simulation only.</p>
+            <h3>Step baselines, 12 units (secondary)</h3>
+            <p>Mean trials to reach within 1% of full-trace Cori's best: base-right 8.92, base-random 15.83, base-left 27.17. These are lower bounds: none reached it on <span class="trace">kmeans_<wbr>5000</span> and <span class="trace">lud_<wbr>512</span> with the predictive scheduler (2 of 12 units, and 20 of 120 base-random seed runs). At full-trace Cori's trial count they ended 3.35% (base-right), 14.23% (base-random) and 34.33% (base-left) above the best they could reach.</p>
+            <h3>Trials by scheduler, step baselines (secondary)</h3>
+            <p>Reactive scheduler: base-right reached full-trace Cori's best in a mean of 7.17 trials, fewer than Cori's own 13.67, unlike the paper's Fig. 5a. The two counts are defined differently here, and the baseline step of 10,000 requests is our choice, because the paper does not state one.</p>
+            <p>Predictive scheduler: the paper's ordering holds, Cori 2.0 and base-right 10.67.</p>
+          </div>
+        </details>
+        <details id="evidence">
+          <summary>Evidence and validation</summary>
+          <div class="body">
+            <p>A separately implemented validator passed 200 of 200 checks on the run and rejected 13 of 13 planted corruptions. A clean rerun in the same locked environment matched the first run exactly: 8 of 8 JSON files byte identical, 0 differences.</p>
+            <ul id="claim-list" class="claim-list"></ul>
+          </div>
+        </details>
+        <details id="sources">
+          <summary>Sources and licenses</summary>
+          <div class="body">
+            <p>Paper: Cori, arXiv 2101.07200v1, IPDPS 2021. Traces: the authors' released Pin traces in the cori-sim repository, which has no license, so its code and traces were used only privately and are not served here. The simulator, results and this page were written for this study.</p>
+            <p>Design review followed unslop by Damir Sokolovsky, CC BY 4.0.</p>
+            <p>Not run: the Optane hardware validation, other prefix lengths, the other candidate ideas and a novelty search.</p>
+          </div>
+        </details>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of Cori (arXiv 2101.07200v1, IPDPS 2021); not affiliated with or endorsed by its authors.</p>
+  </footer>
+<p style="padding:1rem;text-align:center;font:inherit"><a href="https://github.com/Harsh23Kashyap/cori-prefix-profile-study">Source and supplied research evidence</a></p></body>
+</html>

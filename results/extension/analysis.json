@@ -1,0 +1,130 @@
+{
+ "primary": {
+  "n_traces": 6,
+  "mean_pp": -2.1622997966005006,
+  "sd_pp": 3.3159660057950213,
+  "ci90_low_pp": -4.890080764601235,
+  "ci90_high_pp": 0.5654811714002341,
+  "verdict": "tie",
+  "traces_without_prefix_recommendation": [],
+  "discordant_units": 2,
+  "discordant_interpreted": true
+ },
+ "mechanism_check": {
+  "units_with_lower_prefix_dr": 10,
+  "units": 12,
+  "spearman_trial_ratio_vs_inverse_dr_ratio": 0.6666834337261043,
+  "passes": true
+ },
+ "units": [
+  {
+   "trace": "bfs_128k",
+   "policy": "oracle",
+   "d_pp": 0.143418617034774,
+   "discordant": false,
+   "dr_ratio_prefix_over_full": 1.5819639278557114,
+   "trials_full": 4,
+   "trials_prefix": 3
+  },
+  {
+   "trace": "bfs_128k",
+   "policy": "history",
+   "d_pp": 0.18372403339013132,
+   "discordant": false,
+   "dr_ratio_prefix_over_full": 1.5819639278557114,
+   "trials_full": 28,
+   "trials_prefix": 21
+  },
+  {
+   "trace": "bptree_100k",
+   "policy": "oracle",
+   "d_pp": 0.05467918381192316,
+   "discordant": false,
+   "dr_ratio_prefix_over_full": 0.39073600454674623,
+   "trials_full": 2,
+   "trials_prefix": 5
+  },
+  {
+   "trace": "bptree_100k",
+   "policy": "history",
+   "d_pp": -0.021746081328499756,
+   "discordant": false,
+   "dr_ratio_prefix_over_full": 0.39073600454674623,
+   "trials_full": 20,
+   "trials_prefix": 36
+  },
+  {
+   "trace": "cpd_10000",
+   "policy": "oracle",
+   "d_pp": -14.785521947283954,
+   "discordant": true,
+   "dr_ratio_prefix_over_full": 0.057307152875175314,
+   "trials_full": 1,
+   "trials_prefix": 1
+  },
+  {
+   "trace": "cpd_10000",
+   "policy": "history",
+   "d_pp": -0.08088896721396566,
+   "discordant": false,
+   "dr_ratio_prefix_over_full": 0.057307152875175314,
+   "trials_full": 3,
+   "trials_prefix": 13
+  },
+  {
+   "trace": "kmeans_5000",
+   "policy": "oracle",
+   "d_pp": 0.7091755877140948,
+   "discordant": false,
+   "dr_ratio_prefix_over_full": 0.33772374197906113,
+   "trials_full": 2,
+   "trials_prefix": 3
+  },
+  {
+   "trace": "kmeans_5000",
+   "policy": "history",
+   "d_pp": -0.8451611434073802,
+   "discordant": false,
+   "dr_ratio_prefix_over_full": 0.33772374197906113,
+   "trials_full": 5,
+   "trials_prefix": 11
+  },
+  {
+   "trace": "lud_512",
+   "policy": "oracle",
+   "d_pp": -0.5517747833391207,
+   "discordant": false,
+   "dr_ratio_prefix_over_full": 0.5159958720330238,
+   "trials_full": 2,
+   "trials_prefix": 3
+  },
+  {
+   "trace": "lud_512",
+   "policy": "history",
+   "d_pp": -0.24884518178567294,
+   "discordant": false,
+   "dr_ratio_prefix_over_full": 0.5159958720330238,
+   "trials_full": 22,
+   "trials_prefix": 3
+  },
+  {
+   "trace": "pennant_leblanc",
+   "policy": "oracle",
+   "d_pp": -10.30659354743706,
+   "discordant": true,
+   "dr_ratio_prefix_over_full": 0.13230533310615097,
+   "trials_full": 1,
+   "trials_prefix": 3
+  },
+  {
+   "trace": "pennant_leblanc",
+   "policy": "history",
+   "d_pp": -0.19806332936127546,
+   "discordant": false,
+   "dr_ratio_prefix_over_full": 0.13230533310615097,
+   "trials_full": 4,
+   "trials_prefix": 26
+  }
+ ],
+ "complete": true
+}

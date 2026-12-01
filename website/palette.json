@@ -1,0 +1,208 @@
+{
+ "pairs": [
+  {
+   "name": "light ink on page",
+   "fg": "#1d2024",
+   "bg": "#f4f5f3",
+   "kind": "text"
+  },
+  {
+   "name": "light secondary text on page",
+   "fg": "#454a51",
+   "bg": "#f4f5f3",
+   "kind": "text"
+  },
+  {
+   "name": "light muted text on page",
+   "fg": "#5c6168",
+   "bg": "#f4f5f3",
+   "kind": "text"
+  },
+  {
+   "name": "light accent ink text on page",
+   "fg": "#6f5032",
+   "bg": "#f4f5f3",
+   "kind": "text"
+  },
+  {
+   "name": "light prefix comb ticks on page",
+   "fg": "#a98060",
+   "bg": "#f4f5f3",
+   "kind": "ui"
+  },
+  {
+   "name": "light axis and control borders on page",
+   "fg": "#7b8086",
+   "bg": "#f4f5f3",
+   "kind": "ui"
+  },
+  {
+   "name": "light ink on raised",
+   "fg": "#1d2024",
+   "bg": "#fbfbfa",
+   "kind": "text"
+  },
+  {
+   "name": "light secondary text on raised",
+   "fg": "#454a51",
+   "bg": "#fbfbfa",
+   "kind": "text"
+  },
+  {
+   "name": "light muted text on raised",
+   "fg": "#5c6168",
+   "bg": "#fbfbfa",
+   "kind": "text"
+  },
+  {
+   "name": "light accent ink text on raised",
+   "fg": "#6f5032",
+   "bg": "#fbfbfa",
+   "kind": "text"
+  },
+  {
+   "name": "light prefix comb ticks on raised",
+   "fg": "#a98060",
+   "bg": "#fbfbfa",
+   "kind": "ui"
+  },
+  {
+   "name": "light axis and control borders on raised",
+   "fg": "#7b8086",
+   "bg": "#fbfbfa",
+   "kind": "ui"
+  },
+  {
+   "name": "light ink on tie band",
+   "fg": "#1d2024",
+   "bg": "#ebede9",
+   "kind": "text"
+  },
+  {
+   "name": "light accent ink marks on tie band",
+   "fg": "#6f5032",
+   "bg": "#ebede9",
+   "kind": "ui"
+  },
+  {
+   "name": "light full-trace dots on tie band",
+   "fg": "#454a51",
+   "bg": "#ebede9",
+   "kind": "ui"
+  },
+  {
+   "name": "light button text on accent ink fill",
+   "fg": "#ffffff",
+   "bg": "#6f5032",
+   "kind": "text"
+  },
+  {
+   "name": "light focus ring on page",
+   "fg": "#1d2024",
+   "bg": "#f4f5f3",
+   "kind": "ui"
+  },
+  {
+   "name": "dark ink on page",
+   "fg": "#e7e8e6",
+   "bg": "#16181b",
+   "kind": "text"
+  },
+  {
+   "name": "dark secondary text on page",
+   "fg": "#bcc0c4",
+   "bg": "#16181b",
+   "kind": "text"
+  },
+  {
+   "name": "dark muted text on page",
+   "fg": "#a2a7ad",
+   "bg": "#16181b",
+   "kind": "text"
+  },
+  {
+   "name": "dark accent ink text on page",
+   "fg": "#d2b393",
+   "bg": "#16181b",
+   "kind": "text"
+  },
+  {
+   "name": "dark prefix comb ticks on page",
+   "fg": "#c2a07f",
+   "bg": "#16181b",
+   "kind": "ui"
+  },
+  {
+   "name": "dark axis and control borders on page",
+   "fg": "#777d84",
+   "bg": "#16181b",
+   "kind": "ui"
+  },
+  {
+   "name": "dark ink on raised",
+   "fg": "#e7e8e6",
+   "bg": "#1d2024",
+   "kind": "text"
+  },
+  {
+   "name": "dark secondary text on raised",
+   "fg": "#bcc0c4",
+   "bg": "#1d2024",
+   "kind": "text"
+  },
+  {
+   "name": "dark muted text on raised",
+   "fg": "#a2a7ad",
+   "bg": "#1d2024",
+   "kind": "text"
+  },
+  {
+   "name": "dark accent ink text on raised",
+   "fg": "#d2b393",
+   "bg": "#1d2024",
+   "kind": "text"
+  },
+  {
+   "name": "dark prefix comb ticks on raised",
+   "fg": "#c2a07f",
+   "bg": "#1d2024",
+   "kind": "ui"
+  },
+  {
+   "name": "dark axis and control borders on raised",
+   "fg": "#777d84",
+   "bg": "#1d2024",
+   "kind": "ui"
+  },
+  {
+   "name": "dark ink on tie band",
+   "fg": "#e7e8e6",
+   "bg": "#25282d",
+   "kind": "text"
+  },
+  {
+   "name": "dark accent ink marks on tie band",
+   "fg": "#d2b393",
+   "bg": "#25282d",
+   "kind": "ui"
+  },
+  {
+   "name": "dark full-trace dots on tie band",
+   "fg": "#bcc0c4",
+   "bg": "#25282d",
+   "kind": "ui"
+  },
+  {
+   "name": "dark button text on accent ink fill",
+   "fg": "#16181b",
+   "bg": "#d2b393",
+   "kind": "text"
+  },
+  {
+   "name": "dark focus ring on page",
+   "fg": "#e7e8e6",
+   "bg": "#16181b",
+   "kind": "ui"
+  }
+ ]
+}

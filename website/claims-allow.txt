@@ -1,0 +1,4 @@
+# Structural numbers that are not results: the paper's arXiv identifier and year, and the licence version.
+2101
+2021
+4.0

@@ -1,0 +1,67 @@
+{
+  "paper": {
+    "title": "Tuning the Frequency of Periodic Data Movements over Hybrid Memory Systems",
+    "version": "arXiv 2101.07200v1",
+    "url": "https://arxiv.org/abs/2101.07200v1",
+    "pdf_sha256": "1d73356716b21491bfe221637caf415fca3ef716ac5b76ff85db0ba5cb4dd0af"
+  },
+  "depth": "express",
+  "sections_read": [
+    "Abstract",
+    "I Introduction (with Table I)",
+    "II Methodology: Applications (Table II), A Optane DC PMEM Platform, B Simulation",
+    "III Motivation: A Performance Gap, B Tuning Overheads, C Don't Break the Data Reuse Insight",
+    "IV Solution: Reuse Collector, Frequency Generator (Equations 1 and 2), Tuner, Discussion",
+    "V Evaluation: A Benefit of Using Cori, B Overhead of Using Cori (Equation 3), C Optane DC PMEM Validation",
+    "VII Conclusion"
+  ],
+  "pages_total": 10,
+  "pages_read": 8,
+  "pages_skimmed": 2,
+  "pages_note": "Pages 1 to 8 read in full from the arXiv LaTeX source, with page mapping from pdftotext. Page 9 skimmed: the end of the validation and the conclusion were read in source, the related-work section was not read. Page 10 skimmed: references, not read. Nothing is claimed from the related-work section or the reference list.",
+  "figures_total": 6,
+  "tables_total": 2,
+  "figures_inspected": [
+    "Fig. 1 (perf_gap_20.pdf): slowdown from best frequency and % page pairs moved, predictive and reactive schedulers, 9 applications plus average, rendered as PNG and viewed",
+    "Fig. 3 backprop panel (reuse_perf_backprop.pdf): reuse histogram and slowdown across requests per period, rendered and viewed; the other 4 panels were read from the caption and text only",
+    "Fig. 5a (perf_compare_num_trials_20_reuse_1000.pdf): trials to best for base-random, base-left, base-right, cori, rendered and viewed",
+    "Fig. 5b (perf_compare_perf_20_reuse_1000.pdf): slowdown from best at Cori's trial count, rendered and viewed",
+    "Fig. 5c (perf_best_freq_20_reuse_1000.pdf): requests per period chosen by Cori, rendered and viewed",
+    "Table I and Table II read in LaTeX source"
+  ],
+  "figures_not_inspected": [
+    "Fig. 2 trace images: caption only",
+    "Fig. 4 system diagram: caption and text only",
+    "Fig. 6 Optane validation: caption and text only, not reproduced"
+  ],
+  "code": {
+    "repo": "https://github.com/GTkernel/cori-sim",
+    "commit": "ca2ef928b3e0706a64527ccf104510d85ec71415",
+    "license": "none: no LICENSE file and no license or copyright text in the sources; private use only",
+    "files_read": [
+      {"path": "README.md", "lines": 28},
+      {"path": "run_cori.py", "lines": 46},
+      {"path": "sim/traffic.py", "lines": 37},
+      {"path": "sim/profile.py", "lines": 14},
+      {"path": "sim/scheduler.py", "lines": 71},
+      {"path": "sim/perf_model.py", "lines": 96},
+      {"path": "sim/memory.py", "lines": 181}
+    ]
+  },
+  "excluded": [
+    {"path": "vis_trace_heatmap.py", "reason": "plotting helper, not on the reproduced path"},
+    {"path": "traces/memtrace.cpp", "reason": "Pin tool for trace collection; the traces are already released and Pin needs a compiled toolchain"},
+    {"path": "traces/README.md", "reason": "trace collection instructions; not needed with released traces"},
+    {"path": "https://github.com/GTkernel/x86-Linux-Page-Scheduler", "reason": "Linux kernel module for the Optane validation; needs Optane hardware"},
+    {"path": "paper section VI Related Work", "reason": "express depth; not needed for the reproduced result"}
+  ],
+  "open_questions": [
+    "Equation 3 baselines use a step called timestep, but the paper gives no numeric value; the figure file names say reuse_1000, which matches the 1,000-request reuse bins, not necessarily the baseline step.",
+    "Fig. 5a counts trials to best performance, but the text does not say whether best means the best over Cori's own candidates or the best over the exhaustive sweep.",
+    "The slowdown from best frequency in Fig. 1 and Fig. 5b needs an exhaustive sweep; its step size is not stated.",
+    "The mapping of predictive to policy 'oracle' (current period counts) and reactive to policy 'history' (previous period counts) is inferred from sim/memory.py lines 101 to 118 and the Methodology text; run_cori.py runs only 'history' at capacity ratio 0.2.",
+    "Equation 1 weights each reuse by (N-i) times its repeat count; run_cori.py uses np.linspace(0, 1, N) reversed as the extra weight, and the histogram heights are average repeats per page, keeping only buckets above 2 (sim/memory.py lines 155 to 180). The two can give different dominant reuse values.",
+    "run_cori.py drops candidate periods that give the same total number of periods (lines 16 to 25); Equation 2 does not mention this.",
+    "Several Fig. 5a bars have no numeric label (reactive lud, bfs, bptree and average); their values are readable only roughly from the bars."
+  ]
+}

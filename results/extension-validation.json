@@ -1,0 +1,1246 @@
+{
+ "validator": "validate/validate_extension.py",
+ "evidence_label": "separately implemented local validation",
+ "run_dir": "results/extension",
+ "inputs": {
+  "results/extension/run.json": "53819adbb8a87b8800f89d3843646ead3cd794d697a9f87eedebd5768666e0cb",
+  "results/extension/progress.jsonl": "be7e6efaa194af5964bad6815f95c3650db1d4ccf96975112e8e7e232745c63c",
+  "results/extension/analysis.json": "cf7a6bc085a39bf3a76371bb53d62fb1057049d72bacf12ef5fbacad005b393d",
+  "results/extension/units/bfs_128k.json": "d6614546d5530e7e38ca9ce32e2b14e691e386a381b1dab488903d084236f81c",
+  "results/extension/units/bptree_100k.json": "31dd6cd88d5c878ffbe96c20d0e7907ed3a37cefdb77e818810360e65080386e",
+  "results/extension/units/cpd_10000.json": "89e4bdd06b93b2a700ba77518303fe81969eccea046a8fb20f8d3c2a74086610",
+  "results/extension/units/kmeans_5000.json": "a064996a2285f2000645cf7024cdf77bd725426b453acdf8577459baee87b53e",
+  "results/extension/units/lud_512.json": "3b4ad1613d61a00deac21edbc3364087c4b66924c22d1cb30f6133e873602a02",
+  "results/extension/units/pennant_leblanc.json": "cf4fa82e0c4faf198c05ebefbbcf910cf994513b075cea14a54e1cfabce6f022",
+  "results/extension/receipts/bfs_128k.json.gz": "372ae1cbaf967fbc2ea41e8a72f025a0514f592f9edf81327d0ece2377757516",
+  "results/extension/receipts/bptree_100k.json.gz": "ea218513db3629f3ca7ee73cf2ca7cbdb2f51e4f6ba0bf499b7a789d264ac1b1",
+  "results/extension/receipts/cpd_10000.json.gz": "bda6923ae5ef9028090e39be2b3ceeab776e663e28697f325ec590013e9b468b",
+  "results/extension/receipts/kmeans_5000.json.gz": "b0123d171c82ffd27e3a082002c54fc070b9bb3b030deab7f4816513e89112e0",
+  "results/extension/receipts/lud_512.json.gz": "1513717acb801246306f0b367e6974a7909a9db211c89068d08cce31db3d3ed3",
+  "results/extension/receipts/pennant_leblanc.json.gz": "32b05c0b41279f74514a64e3367a0c781458c2ebaa3a0e72e8b73618550a67c2",
+  "results/extension-secondary.json": "28c4f911f90770ce3f4a45eeeb72c9c5647b6eaab91feda0fd7cfc53ef519d07",
+  "results/extension-run.json": "04680adaa8688c21d00253307cdb92a3e9d50fc84ca0b73fba188041afa7b004",
+  "PROTOCOL.md": "befc24e5acd972bf8cca49b913351bfa53ad1448c6538ddc8c6ce91a0e921fd2",
+  "FEASIBILITY.md": "31b60e7bbd7acd7500b80056f65e50c08824a384478676c0e2933324c7785176"
+ },
+ "trace_files_rehashed": 6,
+ "passed": true,
+ "checks_passed": 200,
+ "checks_total": 200,
+ "checks": [
+  {
+   "name": "split: protocol cohort is the first 6 alphabetical non-development traces and the reserve is the 7th",
+   "ok": true,
+   "detail": "eligible ['bfs_128k', 'bptree_100k', 'cpd_10000', 'kmeans_5000', 'lud_512', 'pennant_leblanc', 'quicksilver_500']"
+  },
+  {
+   "name": "split: run.json cohort equals the protocol cohort, in order",
+   "ok": true,
+   "detail": "['bfs_128k', 'bptree_100k', 'cpd_10000', 'kmeans_5000', 'lud_512', 'pennant_leblanc']"
+  },
+  {
+   "name": "split: completed equals the cohort and complete is true",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "split: unit files are exactly the cohort (no reserve, no development trace)",
+   "ok": true,
+   "detail": "['bfs_128k', 'bptree_100k', 'cpd_10000', 'kmeans_5000', 'lud_512', 'pennant_leblanc']"
+  },
+  {
+   "name": "split: receipts are exactly the cohort",
+   "ok": true,
+   "detail": "['bfs_128k', 'bptree_100k', 'cpd_10000', 'kmeans_5000', 'lud_512', 'pennant_leblanc']"
+  },
+  {
+   "name": "split: development traces are not in the run",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "progress: one ok line per cohort trace, in order, return code 0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "receipt bfs_128k: return code 0, no timeout, empty stderr, one input trace_bfs_128k.txt with the FEASIBILITY sha256",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "hash bfs_128k: unit trace_sha256 equals FEASIBILITY.md",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "hash bfs_128k: trace file on disk equals FEASIBILITY.md",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "units bfs_128k: exactly one oracle unit then one history unit",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "identity bfs_128k/oracle: n_requests equals FEASIBILITY.md",
+   "ok": true,
+   "detail": "666043"
+  },
+  {
+   "name": "identity bfs_128k/oracle: grid_points equals the 10,000-request step grid up to half the trace",
+   "ok": true,
+   "detail": "33"
+  },
+  {
+   "name": "identity bfs_128k/oracle: best_period lies on the 1,000-request reference grid",
+   "ok": true,
+   "detail": "11000"
+  },
+  {
+   "name": "identity bfs_128k/oracle cori: candidate count, trial position and chosen period follow the protocol rule",
+   "ok": true,
+   "detail": "30 candidates, trial 4 -> 9980, stored 9980"
+  },
+  {
+   "name": "recompute bfs_128k/oracle cori: slowdown from the two runtimes",
+   "ok": true,
+   "detail": "0.12759591246798152 vs 0.12759591246798152"
+  },
+  {
+   "name": "identity bfs_128k/oracle cori: page pairs moved is not negative",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "identity bfs_128k/oracle cori-prefix: candidate count, trial position and chosen period follow the protocol rule",
+   "ok": true,
+   "detail": "23 candidates, trial 3 -> 11841, stored 11841"
+  },
+  {
+   "name": "recompute bfs_128k/oracle cori-prefix: slowdown from the two runtimes",
+   "ok": true,
+   "detail": "0.2710145295027555 vs 0.2710145295027555"
+  },
+  {
+   "name": "identity bfs_128k/oracle cori-prefix: page pairs moved is not negative",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "identity bfs_128k/oracle: periods_simulated equals the reference grid plus both candidate sets",
+   "ok": true,
+   "detail": "386 vs 386"
+  },
+  {
+   "name": "identity bfs_128k/oracle: 12 step-baseline runs inside the step grid; an unreached run used the whole grid",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "identity bfs_128k/history: n_requests equals FEASIBILITY.md",
+   "ok": true,
+   "detail": "666043"
+  },
+  {
+   "name": "identity bfs_128k/history: grid_points equals the 10,000-request step grid up to half the trace",
+   "ok": true,
+   "detail": "33"
+  },
+  {
+   "name": "identity bfs_128k/history: best_period lies on the 1,000-request reference grid",
+   "ok": true,
+   "detail": "142000"
+  },
+  {
+   "name": "identity bfs_128k/history cori: candidate count, trial position and chosen period follow the protocol rule",
+   "ok": true,
+   "detail": "30 candidates, trial 28 -> 134730, stored 134730"
+  },
+  {
+   "name": "recompute bfs_128k/history cori: slowdown from the two runtimes",
+   "ok": true,
+   "detail": "0.16245745685323776 vs 0.16245745685323776"
+  },
+  {
+   "name": "identity bfs_128k/history cori: page pairs moved is not negative",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "identity bfs_128k/history cori-prefix: candidate count, trial position and chosen period follow the protocol rule",
+   "ok": true,
+   "detail": "23 candidates, trial 21 -> 134198, stored 134198"
+  },
+  {
+   "name": "recompute bfs_128k/history cori-prefix: slowdown from the two runtimes",
+   "ok": true,
+   "detail": "0.3461814902433691 vs 0.3461814902433691"
+  },
+  {
+   "name": "identity bfs_128k/history cori-prefix: page pairs moved is not negative",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "identity bfs_128k/history: periods_simulated equals the reference grid plus both candidate sets",
+   "ok": true,
+   "detail": "386 vs 386"
+  },
+  {
+   "name": "identity bfs_128k/history: 12 step-baseline runs inside the step grid; an unreached run used the whole grid",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "receipt bptree_100k: return code 0, no timeout, empty stderr, one input trace_bptree_100k.txt with the FEASIBILITY sha256",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "hash bptree_100k: unit trace_sha256 equals FEASIBILITY.md",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "hash bptree_100k: trace file on disk equals FEASIBILITY.md",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "units bptree_100k: exactly one oracle unit then one history unit",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "identity bptree_100k/oracle: n_requests equals FEASIBILITY.md",
+   "ok": true,
+   "detail": "578931"
+  },
+  {
+   "name": "identity bptree_100k/oracle: grid_points equals the 10,000-request step grid up to half the trace",
+   "ok": true,
+   "detail": "28"
+  },
+  {
+   "name": "identity bptree_100k/oracle: best_period lies on the 1,000-request reference grid",
+   "ok": true,
+   "detail": "6000"
+  },
+  {
+   "name": "identity bptree_100k/oracle cori: candidate count, trial position and chosen period follow the protocol rule",
+   "ok": true,
+   "detail": "23 candidates, trial 2 -> 7038, stored 7038"
+  },
+  {
+   "name": "recompute bptree_100k/oracle cori: slowdown from the two runtimes",
+   "ok": true,
+   "detail": "0.12125615299032333 vs 0.12125615299032333"
+  },
+  {
+   "name": "identity bptree_100k/oracle cori: page pairs moved is not negative",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "identity bptree_100k/oracle cori-prefix: candidate count, trial position and chosen period follow the protocol rule",
+   "ok": true,
+   "detail": "39 candidates, trial 5 -> 6875, stored 6875"
+  },
+  {
+   "name": "recompute bptree_100k/oracle cori-prefix: slowdown from the two runtimes",
+   "ok": true,
+   "detail": "0.1759353368022465 vs 0.1759353368022465"
+  },
+  {
+   "name": "identity bptree_100k/oracle cori-prefix: page pairs moved is not negative",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "identity bptree_100k/oracle: periods_simulated equals the reference grid plus both candidate sets",
+   "ok": true,
+   "detail": "348 vs 348"
+  },
+  {
+   "name": "identity bptree_100k/oracle: 12 step-baseline runs inside the step grid; an unreached run used the whole grid",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "identity bptree_100k/history: n_requests equals FEASIBILITY.md",
+   "ok": true,
+   "detail": "578931"
+  },
+  {
+   "name": "identity bptree_100k/history: grid_points equals the 10,000-request step grid up to half the trace",
+   "ok": true,
+   "detail": "28"
+  },
+  {
+   "name": "identity bptree_100k/history: best_period lies on the 1,000-request reference grid",
+   "ok": true,
+   "detail": "134000"
+  },
+  {
+   "name": "identity bptree_100k/history cori: candidate count, trial position and chosen period follow the protocol rule",
+   "ok": true,
+   "detail": "23 candidates, trial 20 -> 98532, stored 98532"
+  },
+  {
+   "name": "recompute bptree_100k/history cori: slowdown from the two runtimes",
+   "ok": true,
+   "detail": "3.0584573366763346 vs 3.0584573366763346"
+  },
+  {
+   "name": "identity bptree_100k/history cori: page pairs moved is not negative",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "identity bptree_100k/history cori-prefix: candidate count, trial position and chosen period follow the protocol rule",
+   "ok": true,
+   "detail": "39 candidates, trial 36 -> 97625, stored 97625"
+  },
+  {
+   "name": "recompute bptree_100k/history cori-prefix: slowdown from the two runtimes",
+   "ok": true,
+   "detail": "3.036711255347835 vs 3.036711255347835"
+  },
+  {
+   "name": "identity bptree_100k/history cori-prefix: page pairs moved is not negative",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "identity bptree_100k/history: periods_simulated equals the reference grid plus both candidate sets",
+   "ok": true,
+   "detail": "348 vs 348"
+  },
+  {
+   "name": "identity bptree_100k/history: 12 step-baseline runs inside the step grid; an unreached run used the whole grid",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "receipt cpd_10000: return code 0, no timeout, empty stderr, one input trace_cpd_10000.txt with the FEASIBILITY sha256",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "hash cpd_10000: unit trace_sha256 equals FEASIBILITY.md",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "hash cpd_10000: trace file on disk equals FEASIBILITY.md",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "units cpd_10000: exactly one oracle unit then one history unit",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "identity cpd_10000/oracle: n_requests equals FEASIBILITY.md",
+   "ok": true,
+   "detail": "921231"
+  },
+  {
+   "name": "identity cpd_10000/oracle: grid_points equals the 10,000-request step grid up to half the trace",
+   "ok": true,
+   "detail": "46"
+  },
+  {
+   "name": "identity cpd_10000/oracle: best_period lies on the 1,000-request reference grid",
+   "ok": true,
+   "detail": "3000"
+  },
+  {
+   "name": "identity cpd_10000/oracle cori: candidate count, trial position and chosen period follow the protocol rule",
+   "ok": true,
+   "detail": "8 candidates, trial 1 -> 35650, stored 35650"
+  },
+  {
+   "name": "recompute cpd_10000/oracle cori: slowdown from the two runtimes",
+   "ok": true,
+   "detail": "15.41523036766872 vs 15.41523036766872"
+  },
+  {
+   "name": "identity cpd_10000/oracle cori: page pairs moved is not negative",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "identity cpd_10000/oracle cori-prefix: candidate count, trial position and chosen period follow the protocol rule",
+   "ok": true,
+   "detail": "40 candidates, trial 1 -> 2043, stored 2043"
+  },
+  {
+   "name": "recompute cpd_10000/oracle cori-prefix: slowdown from the two runtimes",
+   "ok": true,
+   "detail": "0.6297084203847669 vs 0.6297084203847669"
+  },
+  {
+   "name": "identity cpd_10000/oracle cori-prefix: page pairs moved is not negative",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "identity cpd_10000/oracle: periods_simulated equals the reference grid plus both candidate sets",
+   "ok": true,
+   "detail": "508 vs 508"
+  },
+  {
+   "name": "identity cpd_10000/oracle: 12 step-baseline runs inside the step grid; an unreached run used the whole grid",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "identity cpd_10000/history: n_requests equals FEASIBILITY.md",
+   "ok": true,
+   "detail": "921231"
+  },
+  {
+   "name": "identity cpd_10000/history: grid_points equals the 10,000-request step grid up to half the trace",
+   "ok": true,
+   "detail": "46"
+  },
+  {
+   "name": "identity cpd_10000/history: best_period lies on the 1,000-request reference grid",
+   "ok": true,
+   "detail": "160000"
+  },
+  {
+   "name": "identity cpd_10000/history cori: candidate count, trial position and chosen period follow the protocol rule",
+   "ok": true,
+   "detail": "8 candidates, trial 3 -> 106950, stored 106950"
+  },
+  {
+   "name": "recompute cpd_10000/history cori: slowdown from the two runtimes",
+   "ok": true,
+   "detail": "0.8796358221482281 vs 0.8796358221482281"
+  },
+  {
+   "name": "identity cpd_10000/history cori: page pairs moved is not negative",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "identity cpd_10000/history cori-prefix: candidate count, trial position and chosen period follow the protocol rule",
+   "ok": true,
+   "detail": "40 candidates, trial 13 -> 26559, stored 26559"
+  },
+  {
+   "name": "recompute cpd_10000/history cori-prefix: slowdown from the two runtimes",
+   "ok": true,
+   "detail": "0.7987468549342625 vs 0.7987468549342625"
+  },
+  {
+   "name": "identity cpd_10000/history cori-prefix: page pairs moved is not negative",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "identity cpd_10000/history: periods_simulated equals the reference grid plus both candidate sets",
+   "ok": true,
+   "detail": "508 vs 508"
+  },
+  {
+   "name": "identity cpd_10000/history: 12 step-baseline runs inside the step grid; an unreached run used the whole grid",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "receipt kmeans_5000: return code 0, no timeout, empty stderr, one input trace_kmeans_5000.txt with the FEASIBILITY sha256",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "hash kmeans_5000: unit trace_sha256 equals FEASIBILITY.md",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "hash kmeans_5000: trace file on disk equals FEASIBILITY.md",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "units kmeans_5000: exactly one oracle unit then one history unit",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "identity kmeans_5000/oracle: n_requests equals FEASIBILITY.md",
+   "ok": true,
+   "detail": "519614"
+  },
+  {
+   "name": "identity kmeans_5000/oracle: grid_points equals the 10,000-request step grid up to half the trace",
+   "ok": true,
+   "detail": "25"
+  },
+  {
+   "name": "identity kmeans_5000/oracle: best_period lies on the 1,000-request reference grid",
+   "ok": true,
+   "detail": "3000"
+  },
+  {
+   "name": "identity kmeans_5000/oracle cori: candidate count, trial position and chosen period follow the protocol rule",
+   "ok": true,
+   "detail": "24 candidates, trial 2 -> 5922, stored 5922"
+  },
+  {
+   "name": "recompute kmeans_5000/oracle cori: slowdown from the two runtimes",
+   "ok": true,
+   "detail": "-0.7091755877140948 vs -0.7091755877140948"
+  },
+  {
+   "name": "identity kmeans_5000/oracle cori: page pairs moved is not negative",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "identity kmeans_5000/oracle cori-prefix: candidate count, trial position and chosen period follow the protocol rule",
+   "ok": true,
+   "detail": "43 candidates, trial 3 -> 3000, stored 3000"
+  },
+  {
+   "name": "recompute kmeans_5000/oracle cori-prefix: slowdown from the two runtimes",
+   "ok": true,
+   "detail": "0.0 vs 0.0"
+  },
+  {
+   "name": "identity kmeans_5000/oracle cori-prefix: an on-grid choice is not faster than the reference best",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "identity kmeans_5000/oracle cori-prefix: page pairs moved is not negative",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "identity kmeans_5000/oracle: periods_simulated equals the reference grid plus both candidate sets",
+   "ok": true,
+   "detail": "283 vs 283"
+  },
+  {
+   "name": "identity kmeans_5000/oracle: 12 step-baseline runs inside the step grid; an unreached run used the whole grid",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "identity kmeans_5000/history: n_requests equals FEASIBILITY.md",
+   "ok": true,
+   "detail": "519614"
+  },
+  {
+   "name": "identity kmeans_5000/history: grid_points equals the 10,000-request step grid up to half the trace",
+   "ok": true,
+   "detail": "25"
+  },
+  {
+   "name": "identity kmeans_5000/history: best_period lies on the 1,000-request reference grid",
+   "ok": true,
+   "detail": "11000"
+  },
+  {
+   "name": "identity kmeans_5000/history cori: candidate count, trial position and chosen period follow the protocol rule",
+   "ok": true,
+   "detail": "24 candidates, trial 5 -> 14805, stored 14805"
+  },
+  {
+   "name": "recompute kmeans_5000/history cori: slowdown from the two runtimes",
+   "ok": true,
+   "detail": "0.8451611434073802 vs 0.8451611434073802"
+  },
+  {
+   "name": "identity kmeans_5000/history cori: page pairs moved is not negative",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "identity kmeans_5000/history cori-prefix: candidate count, trial position and chosen period follow the protocol rule",
+   "ok": true,
+   "detail": "43 candidates, trial 11 -> 11000, stored 11000"
+  },
+  {
+   "name": "recompute kmeans_5000/history cori-prefix: slowdown from the two runtimes",
+   "ok": true,
+   "detail": "0.0 vs 0.0"
+  },
+  {
+   "name": "identity kmeans_5000/history cori-prefix: an on-grid choice is not faster than the reference best",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "identity kmeans_5000/history cori-prefix: page pairs moved is not negative",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "identity kmeans_5000/history: periods_simulated equals the reference grid plus both candidate sets",
+   "ok": true,
+   "detail": "283 vs 283"
+  },
+  {
+   "name": "identity kmeans_5000/history: 12 step-baseline runs inside the step grid; an unreached run used the whole grid",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "receipt lud_512: return code 0, no timeout, empty stderr, one input trace_lud_512.txt with the FEASIBILITY sha256",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "hash lud_512: unit trace_sha256 equals FEASIBILITY.md",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "hash lud_512: trace file on disk equals FEASIBILITY.md",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "units lud_512: exactly one oracle unit then one history unit",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "identity lud_512/oracle: n_requests equals FEASIBILITY.md",
+   "ok": true,
+   "detail": "718910"
+  },
+  {
+   "name": "identity lud_512/oracle: grid_points equals the 10,000-request step grid up to half the trace",
+   "ok": true,
+   "detail": "35"
+  },
+  {
+   "name": "identity lud_512/oracle: best_period lies on the 1,000-request reference grid",
+   "ok": true,
+   "detail": "3000"
+  },
+  {
+   "name": "identity lud_512/oracle cori: candidate count, trial position and chosen period follow the protocol rule",
+   "ok": true,
+   "detail": "36 candidates, trial 2 -> 3876, stored 3876"
+  },
+  {
+   "name": "recompute lud_512/oracle cori: slowdown from the two runtimes",
+   "ok": true,
+   "detail": "0.5517747833391207 vs 0.5517747833391207"
+  },
+  {
+   "name": "identity lud_512/oracle cori: page pairs moved is not negative",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "identity lud_512/oracle cori-prefix: candidate count, trial position and chosen period follow the protocol rule",
+   "ok": true,
+   "detail": "51 candidates, trial 3 -> 3000, stored 3000"
+  },
+  {
+   "name": "recompute lud_512/oracle cori-prefix: slowdown from the two runtimes",
+   "ok": true,
+   "detail": "0.0 vs 0.0"
+  },
+  {
+   "name": "identity lud_512/oracle cori-prefix: an on-grid choice is not faster than the reference best",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "identity lud_512/oracle cori-prefix: page pairs moved is not negative",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "identity lud_512/oracle: periods_simulated equals the reference grid plus both candidate sets",
+   "ok": true,
+   "detail": "395 vs 395"
+  },
+  {
+   "name": "identity lud_512/oracle: 12 step-baseline runs inside the step grid; an unreached run used the whole grid",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "identity lud_512/history: n_requests equals FEASIBILITY.md",
+   "ok": true,
+   "detail": "718910"
+  },
+  {
+   "name": "identity lud_512/history: grid_points equals the 10,000-request step grid up to half the trace",
+   "ok": true,
+   "detail": "35"
+  },
+  {
+   "name": "identity lud_512/history: best_period lies on the 1,000-request reference grid",
+   "ok": true,
+   "detail": "3000"
+  },
+  {
+   "name": "identity lud_512/history cori: candidate count, trial position and chosen period follow the protocol rule",
+   "ok": true,
+   "detail": "36 candidates, trial 22 -> 42636, stored 42636"
+  },
+  {
+   "name": "recompute lud_512/history cori: slowdown from the two runtimes",
+   "ok": true,
+   "detail": "0.24884518178567294 vs 0.24884518178567294"
+  },
+  {
+   "name": "identity lud_512/history cori: page pairs moved is not negative",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "identity lud_512/history cori-prefix: candidate count, trial position and chosen period follow the protocol rule",
+   "ok": true,
+   "detail": "51 candidates, trial 3 -> 3000, stored 3000"
+  },
+  {
+   "name": "recompute lud_512/history cori-prefix: slowdown from the two runtimes",
+   "ok": true,
+   "detail": "0.0 vs 0.0"
+  },
+  {
+   "name": "identity lud_512/history cori-prefix: an on-grid choice is not faster than the reference best",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "identity lud_512/history cori-prefix: page pairs moved is not negative",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "identity lud_512/history: periods_simulated equals the reference grid plus both candidate sets",
+   "ok": true,
+   "detail": "395 vs 395"
+  },
+  {
+   "name": "identity lud_512/history: 12 step-baseline runs inside the step grid; an unreached run used the whole grid",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "receipt pennant_leblanc: return code 0, no timeout, empty stderr, one input trace_pennant_leblanc.txt with the FEASIBILITY sha256",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "hash pennant_leblanc: unit trace_sha256 equals FEASIBILITY.md",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "hash pennant_leblanc: trace file on disk equals FEASIBILITY.md",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "units pennant_leblanc: exactly one oracle unit then one history unit",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "identity pennant_leblanc/oracle: n_requests equals FEASIBILITY.md",
+   "ok": true,
+   "detail": "523976"
+  },
+  {
+   "name": "identity pennant_leblanc/oracle: grid_points equals the 10,000-request step grid up to half the trace",
+   "ok": true,
+   "detail": "26"
+  },
+  {
+   "name": "identity pennant_leblanc/oracle: best_period lies on the 1,000-request reference grid",
+   "ok": true,
+   "detail": "5000"
+  },
+  {
+   "name": "identity pennant_leblanc/oracle cori: candidate count, trial position and chosen period follow the protocol rule",
+   "ok": true,
+   "detail": "11 candidates, trial 1 -> 11738, stored 11738"
+  },
+  {
+   "name": "recompute pennant_leblanc/oracle cori: slowdown from the two runtimes",
+   "ok": true,
+   "detail": "10.53102340560721 vs 10.53102340560721"
+  },
+  {
+   "name": "identity pennant_leblanc/oracle cori: page pairs moved is not negative",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "identity pennant_leblanc/oracle cori-prefix: candidate count, trial position and chosen period follow the protocol rule",
+   "ok": true,
+   "detail": "34 candidates, trial 3 -> 4659, stored 4659"
+  },
+  {
+   "name": "recompute pennant_leblanc/oracle cori-prefix: slowdown from the two runtimes",
+   "ok": true,
+   "detail": "0.22442985817014982 vs 0.22442985817014982"
+  },
+  {
+   "name": "identity pennant_leblanc/oracle cori-prefix: page pairs moved is not negative",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "identity pennant_leblanc/oracle: periods_simulated equals the reference grid plus both candidate sets",
+   "ok": true,
+   "detail": "306 vs 306"
+  },
+  {
+   "name": "identity pennant_leblanc/oracle: 12 step-baseline runs inside the step grid; an unreached run used the whole grid",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "identity pennant_leblanc/history: n_requests equals FEASIBILITY.md",
+   "ok": true,
+   "detail": "523976"
+  },
+  {
+   "name": "identity pennant_leblanc/history: grid_points equals the 10,000-request step grid up to half the trace",
+   "ok": true,
+   "detail": "26"
+  },
+  {
+   "name": "identity pennant_leblanc/history: best_period lies on the 1,000-request reference grid",
+   "ok": true,
+   "detail": "50000"
+  },
+  {
+   "name": "identity pennant_leblanc/history cori: candidate count, trial position and chosen period follow the protocol rule",
+   "ok": true,
+   "detail": "11 candidates, trial 4 -> 46952, stored 46952"
+  },
+  {
+   "name": "recompute pennant_leblanc/history cori: slowdown from the two runtimes",
+   "ok": true,
+   "detail": "1.9503221999838116 vs 1.9503221999838116"
+  },
+  {
+   "name": "identity pennant_leblanc/history cori: page pairs moved is not negative",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "identity pennant_leblanc/history cori-prefix: candidate count, trial position and chosen period follow the protocol rule",
+   "ok": true,
+   "detail": "34 candidates, trial 26 -> 48143, stored 48143"
+  },
+  {
+   "name": "recompute pennant_leblanc/history cori-prefix: slowdown from the two runtimes",
+   "ok": true,
+   "detail": "1.7522588706225362 vs 1.7522588706225362"
+  },
+  {
+   "name": "identity pennant_leblanc/history cori-prefix: page pairs moved is not negative",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "identity pennant_leblanc/history: periods_simulated equals the reference grid plus both candidate sets",
+   "ok": true,
+   "detail": "306 vs 306"
+  },
+  {
+   "name": "identity pennant_leblanc/history: 12 step-baseline runs inside the step grid; an unreached run used the whole grid",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "primary: margin read from PROTOCOL.md is symmetric (5 points)",
+   "ok": true,
+   "detail": "5.0"
+  },
+  {
+   "name": "primary: number of traces",
+   "ok": true,
+   "detail": "6"
+  },
+  {
+   "name": "primary: mean and SD of the per-trace differences match to 1e-9",
+   "ok": true,
+   "detail": "-2.1622997966005006 / 3.3159660057950213"
+  },
+  {
+   "name": "primary: 90% t interval matches within 0.001 points (exact t quantile against a 3-decimal table)",
+   "ok": true,
+   "detail": "-4.8901462493939025 to 0.5655466561929012"
+  },
+  {
+   "name": "primary: verdict by the protocol rules",
+   "ok": true,
+   "detail": "tie"
+  },
+  {
+   "name": "primary: traces without a prefix recommendation",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "count: discordant units and whether they are interpreted (2 or more)",
+   "ok": true,
+   "detail": "2"
+  },
+  {
+   "name": "rows: analysis unit rows match the recomputed rows, in cohort and scheduler order",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "mechanism: units with a lower prefix dominant reuse",
+   "ok": true,
+   "detail": "10 of 12"
+  },
+  {
+   "name": "mechanism: Spearman of trial ratio against inverse dominant-reuse ratio",
+   "ok": true,
+   "detail": "0.6666834337261043"
+  },
+  {
+   "name": "mechanism: pass rule",
+   "ok": true,
+   "detail": "True"
+  },
+  {
+   "name": "analysis: complete flag equals run.json",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "secondary: mean_trials cori",
+   "ok": true,
+   "detail": "7.833333333333333"
+  },
+  {
+   "name": "secondary: mean_trials cori-prefix",
+   "ok": true,
+   "detail": "10.666666666666666"
+  },
+  {
+   "name": "secondary: mean_trials base-right",
+   "ok": true,
+   "detail": "8.916666666666666"
+  },
+  {
+   "name": "secondary: mean_trials base-left",
+   "ok": true,
+   "detail": "27.166666666666668"
+  },
+  {
+   "name": "secondary: mean_trials base-random",
+   "ok": true,
+   "detail": "15.833333333333334"
+  },
+  {
+   "name": "secondary: mean_slowdown_from_best_pct cori",
+   "ok": true,
+   "detail": "2.7652153479344936"
+  },
+  {
+   "name": "secondary: mean_slowdown_from_best_pct cori-prefix",
+   "ok": true,
+   "detail": "0.6029155513339934"
+  },
+  {
+   "name": "secondary: mean_slowdown_at_cori_trials_pct base-right",
+   "ok": true,
+   "detail": "3.3470625976115014"
+  },
+  {
+   "name": "secondary: mean_slowdown_at_cori_trials_pct base-left",
+   "ok": true,
+   "detail": "34.32601030283836"
+  },
+  {
+   "name": "secondary: mean_slowdown_at_cori_trials_pct base-random",
+   "ok": true,
+   "detail": "14.225081098149852"
+  },
+  {
+   "name": "secondary: mean_page_pairs_moved_pct cori",
+   "ok": true,
+   "detail": "156.87682076992886"
+  },
+  {
+   "name": "secondary: mean_page_pairs_moved_pct cori-prefix",
+   "ok": true,
+   "detail": "202.33279989937398"
+  },
+  {
+   "name": "secondary: mean trials by scheduler, oracle (6 units)",
+   "ok": true,
+   "detail": "{\"cori\": 2.0, \"cori-prefix\": 3.0, \"base-right\": 10.666666666666666, \"base-left\": 31.0, \"base-random\": 19.366666666666667}"
+  },
+  {
+   "name": "secondary: mean trials by scheduler, history (6 units)",
+   "ok": true,
+   "detail": "{\"cori\": 13.666666666666666, \"cori-prefix\": 18.333333333333332, \"base-right\": 7.166666666666667, \"base-left\": 23.333333333333332, \"base-random\": 12.3}"
+  },
+  {
+   "name": "secondary: prefix trials more, equal, fewer than full-trace",
+   "ok": true,
+   "detail": "{\"more\": 8, \"equal\": 1, \"fewer\": 3}"
+  },
+  {
+   "name": "secondary: step baselines that never reached full-trace Cori's best",
+   "ok": true,
+   "detail": "{\"base-right\": [\"kmeans_5000/oracle\", \"lud_512/oracle\"], \"base-left\": [\"kmeans_5000/oracle\", \"lud_512/oracle\"], \"base-random_seed_runs\": 20, \"base-random_seed_runs_total\": 120}"
+  },
+  {
+   "name": "secondary: negative slowdowns from the reference best",
+   "ok": true,
+   "detail": "[{\"unit\": \"kmeans_5000/oracle\", \"arm\": \"cori\", \"chosen_period\": 5922, \"pct\": -0.7091755877140948}]"
+  },
+  {
+   "name": "secondary: units whose prefix dominant reuse equals the 1,000-request bucket width",
+   "ok": true,
+   "detail": "[\"kmeans_5000/oracle\", \"kmeans_5000/history\", \"lud_512/oracle\", \"lud_512/history\"]"
+  },
+  {
+   "name": "secondary: per-unit rows match the unit files",
+   "ok": true,
+   "detail": "12 rows"
+  },
+  {
+   "name": "run record: every listed output exists",
+   "ok": true,
+   "detail": "17 outputs"
+  },
+  {
+   "name": "run record: 6 receipts, 6 of 6 cohort traces, reserve unused, exit 0, same verdict",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: swap the oracle and history results of cpd_10000 under their labels",
+   "rejected": true,
+   "failed_checks": 4,
+   "first_failed": [
+    "rows: analysis unit rows match the recomputed rows, in cohort and scheduler order",
+    "secondary: mean trials by scheduler, oracle (6 units)",
+    "secondary: mean trials by scheduler, history (6 units)"
+   ]
+  },
+  {
+   "name": "reorder: reverse the cohort order in run.json",
+   "rejected": true,
+   "failed_checks": 1,
+   "first_failed": [
+    "split: run.json cohort equals the protocol cohort, in order"
+   ]
+  },
+  {
+   "name": "score change: raise the cpd_10000 oracle prefix runtime by 1%",
+   "rejected": true,
+   "failed_checks": 5,
+   "first_failed": [
+    "recompute cpd_10000/oracle cori-prefix: slowdown from the two runtimes",
+    "primary: mean and SD of the per-trace differences match to 1e-9",
+    "primary: 90% t interval matches within 0.001 points (exact t quantile against a 3-decimal table)"
+   ]
+  },
+  {
+   "name": "score change: add 1 point to the stored lud_512 history prefix slowdown",
+   "rejected": true,
+   "failed_checks": 1,
+   "first_failed": [
+    "recompute lud_512/history cori-prefix: slowdown from the two runtimes"
+   ]
+  },
+  {
+   "name": "score change: shift the reported primary mean by 0.01 points",
+   "rejected": true,
+   "failed_checks": 1,
+   "first_failed": [
+    "primary: mean and SD of the per-trace differences match to 1e-9"
+   ]
+  },
+  {
+   "name": "membership change: drop pennant_leblanc from the units",
+   "rejected": true,
+   "failed_checks": 28,
+   "first_failed": [
+    "split: unit files are exactly the cohort (no reserve, no development trace)",
+    "units pennant_leblanc: file present",
+    "primary: number of traces"
+   ]
+  },
+  {
+   "name": "membership change: replace pennant_leblanc with the reserve quicksilver_500",
+   "rejected": true,
+   "failed_checks": 32,
+   "first_failed": [
+    "split: run.json cohort equals the protocol cohort, in order",
+    "split: completed equals the cohort and complete is true",
+    "split: unit files are exactly the cohort (no reserve, no development trace)"
+   ]
+  },
+  {
+   "name": "membership change: add development trace hotspot_256 to the cohort",
+   "rejected": true,
+   "failed_checks": 3,
+   "first_failed": [
+    "split: run.json cohort equals the protocol cohort, in order",
+    "split: completed equals the cohort and complete is true",
+    "split: development traces are not in the run"
+   ]
+  },
+  {
+   "name": "label flip: relabel the bfs_128k history unit as oracle",
+   "rejected": true,
+   "failed_checks": 5,
+   "first_failed": [
+    "units bfs_128k: exactly one oracle unit then one history unit",
+    "rows: analysis unit rows match the recomputed rows, in cohort and scheduler order",
+    "secondary: mean trials by scheduler, oracle (7 units)"
+   ]
+  },
+  {
+   "name": "label flip: verdict tie changed to prefix better",
+   "rejected": true,
+   "failed_checks": 1,
+   "first_failed": [
+    "primary: verdict by the protocol rules"
+   ]
+  },
+  {
+   "name": "label flip: one discordant flag in the analysis rows",
+   "rejected": true,
+   "failed_checks": 1,
+   "first_failed": [
+    "rows: analysis unit rows match the recomputed rows, in cohort and scheduler order"
+   ]
+  },
+  {
+   "name": "hash change: one unit trace_sha256 altered",
+   "rejected": true,
+   "failed_checks": 1,
+   "first_failed": [
+    "hash bfs_128k: unit trace_sha256 equals FEASIBILITY.md"
+   ]
+  },
+  {
+   "name": "score change: one base-right trial count raised by 1 (caught through the secondary means)",
+   "rejected": true,
+   "failed_checks": 2,
+   "first_failed": [
+    "secondary: mean_trials base-right",
+    "secondary: mean trials by scheduler, oracle (6 units)"
+   ]
+  }
+ ],
+ "recomputed": {
+  "n_traces": 6,
+  "trace_values_pp": [
+   0.16357132521245266,
+   0.016466551241711702,
+   -7.43320545724896,
+   -0.0679927778466427,
+   -0.4003099825623968,
+   -5.252328438399168
+  ],
+  "primary_endpoint": -2.1622997966005006,
+  "sd_pp": 3.3159660057950213,
+  "t_quantile": 2.0150483733330393,
+  "ci90_low_pp": -4.8901462493939025,
+  "ci90_high_pp": 0.5655466561929012,
+  "verdict": "tie",
+  "discordant_units": 2,
+  "traces_without_prefix_recommendation": [],
+  "ci90_lower_bound_distance_to_margin_pp": 0.10985375060609748,
+  "units_with_lower_prefix_dr": 10,
+  "units": 12,
+  "spearman": 0.6666834337261043,
+  "mechanism_passes": true,
+  "secondary": {
+   "mean_trials": {
+    "cori": 7.833333333333333,
+    "cori-prefix": 10.666666666666666,
+    "base-right": 8.916666666666666,
+    "base-left": 27.166666666666668,
+    "base-random": 15.833333333333334
+   },
+   "mean_slowdown_from_best_pct": {
+    "cori": 2.7652153479344936,
+    "cori-prefix": 0.6029155513339934
+   },
+   "mean_slowdown_at_cori_trials_pct": {
+    "base-right": 3.3470625976115014,
+    "base-left": 34.32601030283836,
+    "base-random": 14.225081098149852
+   },
+   "mean_page_pairs_moved_pct": {
+    "cori": 156.87682076992886,
+    "cori-prefix": 202.33279989937398
+   },
+   "prefix_trials_vs_full": {
+    "more": 8,
+    "equal": 1,
+    "fewer": 3
+   },
+   "never_reached": {
+    "base-right": [
+     "kmeans_5000/oracle",
+     "lud_512/oracle"
+    ],
+    "base-left": [
+     "kmeans_5000/oracle",
+     "lud_512/oracle"
+    ],
+    "base-random_seed_runs": 20,
+    "base-random_seed_runs_total": 120
+   },
+   "mean_trials_oracle": {
+    "cori": 2.0,
+    "cori-prefix": 3.0,
+    "base-right": 10.666666666666666,
+    "base-left": 31.0,
+    "base-random": 19.366666666666667
+   },
+   "mean_trials_history": {
+    "cori": 13.666666666666666,
+    "cori-prefix": 18.333333333333332,
+    "base-right": 7.166666666666667,
+    "base-left": 23.333333333333332,
+    "base-random": 12.3
+   },
+   "negative_slowdown_from_best": [
+    {
+     "unit": "kmeans_5000/oracle",
+     "arm": "cori",
+     "chosen_period": 5922,
+     "pct": -0.7091755877140948
+    }
+   ],
+   "prefix_dominant_reuse_at_bucket_width": [
+    "kmeans_5000/oracle",
+    "kmeans_5000/history",
+    "lud_512/oracle",
+    "lud_512/history"
+   ]
+  }
+ },
+ "limits": [
+  "Step-baseline runtimes are not in the outputs, so their trial counts and slowdowns are checked for range, for the unreached rule and against the secondary means, not recomputed from runtimes.",
+  "The candidate rule keeps the first length per distinct period count, with the count taken as ceil(n / length); PROTOCOL.md does not name the count rounding."
+ ]
+}

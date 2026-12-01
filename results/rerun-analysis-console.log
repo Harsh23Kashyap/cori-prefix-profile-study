@@ -1,0 +1,19 @@
+{
+ "primary": {
+  "n_traces": 6,
+  "mean_pp": -2.1622997966005006,
+  "sd_pp": 3.3159660057950213,
+  "ci90_low_pp": -4.890080764601235,
+  "ci90_high_pp": 0.5654811714002341,
+  "verdict": "tie",
+  "traces_without_prefix_recommendation": [],
+  "discordant_units": 2,
+  "discordant_interpreted": true
+ },
+ "mechanism_check": {
+  "units_with_lower_prefix_dr": 10,
+  "units": 12,
+  "spearman_trial_ratio_vs_inverse_dr_ratio": 0.6666834337261043,
+  "passes": true
+ }
+}

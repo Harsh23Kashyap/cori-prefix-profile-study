@@ -1,0 +1,19 @@
+{
+ "cohort": [
+  "bfs_128k",
+  "bptree_100k",
+  "cpd_10000",
+  "kmeans_5000",
+  "lud_512",
+  "pennant_leblanc"
+ ],
+ "completed": [
+  "bfs_128k",
+  "bptree_100k",
+  "cpd_10000",
+  "kmeans_5000",
+  "lud_512",
+  "pennant_leblanc"
+ ],
+ "complete": true
+}

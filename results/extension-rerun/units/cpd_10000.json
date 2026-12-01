@@ -1,0 +1,185 @@
+{
+ "trace_sha256": "c97a1adb8d44bf006fdaf3928e37cdee03b044e3b18765de10dd3223b82ddd3d",
+ "units": [
+  {
+   "policy": "oracle",
+   "n_requests": 921231,
+   "n_pages": 954,
+   "grid_points": 46,
+   "periods_simulated": 508,
+   "best_period": 3000,
+   "best_runtime_ns": 62965650.0,
+   "prefix_error": null,
+   "arms": {
+    "cori": {
+     "dominant_reuse": 35650,
+     "num_candidates": 8,
+     "trials": 1,
+     "chosen_period": 35650,
+     "best_runtime_ns": 72671950.0,
+     "slowdown_from_best_pct": 15.41523036766872,
+     "page_pairs_moved_pct": 211.11111111111111
+    },
+    "cori-prefix": {
+     "dominant_reuse": 2043,
+     "num_candidates": 40,
+     "trials": 1,
+     "chosen_period": 2043,
+     "best_runtime_ns": 63362150.0,
+     "slowdown_from_best_pct": 0.6297084203847669,
+     "page_pairs_moved_pct": 577.8825995807127
+    },
+    "base-right": {
+     "trials_to_reach_cori": 1,
+     "reached": true,
+     "slowdown_at_cori_trials_pct": 5.56239791060682
+    },
+    "base-left": {
+     "trials_to_reach_cori": 43,
+     "reached": true,
+     "slowdown_at_cori_trials_pct": 60.00096878218522
+    },
+    "base-random-0": {
+     "trials_to_reach_cori": 1,
+     "reached": true,
+     "slowdown_at_cori_trials_pct": 16.526629995878707
+    },
+    "base-random-1": {
+     "trials_to_reach_cori": 9,
+     "reached": true,
+     "slowdown_at_cori_trials_pct": 32.25330001357882
+    },
+    "base-random-2": {
+     "trials_to_reach_cori": 10,
+     "reached": true,
+     "slowdown_at_cori_trials_pct": 40.89340775486316
+    },
+    "base-random-3": {
+     "trials_to_reach_cori": 12,
+     "reached": true,
+     "slowdown_at_cori_trials_pct": 40.91643618385581
+    },
+    "base-random-4": {
+     "trials_to_reach_cori": 9,
+     "reached": true,
+     "slowdown_at_cori_trials_pct": 37.18138381800236
+    },
+    "base-random-5": {
+     "trials_to_reach_cori": 11,
+     "reached": true,
+     "slowdown_at_cori_trials_pct": 29.27659763696555
+    },
+    "base-random-6": {
+     "trials_to_reach_cori": 3,
+     "reached": true,
+     "slowdown_at_cori_trials_pct": 36.31106801883248
+    },
+    "base-random-7": {
+     "trials_to_reach_cori": 7,
+     "reached": true,
+     "slowdown_at_cori_trials_pct": 25.0841530262929
+    },
+    "base-random-8": {
+     "trials_to_reach_cori": 5,
+     "reached": true,
+     "slowdown_at_cori_trials_pct": 47.568158194190005
+    },
+    "base-random-9": {
+     "trials_to_reach_cori": 10,
+     "reached": true,
+     "slowdown_at_cori_trials_pct": 58.940390514510696
+    }
+   }
+  },
+  {
+   "policy": "history",
+   "n_requests": 921231,
+   "n_pages": 954,
+   "grid_points": 46,
+   "periods_simulated": 508,
+   "best_period": 160000,
+   "best_runtime_ns": 78873550.0,
+   "prefix_error": null,
+   "arms": {
+    "cori": {
+     "dominant_reuse": 35650,
+     "num_candidates": 8,
+     "trials": 3,
+     "chosen_period": 106950,
+     "best_runtime_ns": 79567350.0,
+     "slowdown_from_best_pct": 0.8796358221482281,
+     "page_pairs_moved_pct": 64.0461215932914
+    },
+    "cori-prefix": {
+     "dominant_reuse": 2043,
+     "num_candidates": 40,
+     "trials": 13,
+     "chosen_period": 26559,
+     "best_runtime_ns": 79503550.0,
+     "slowdown_from_best_pct": 0.7987468549342625,
+     "page_pairs_moved_pct": 197.69392033542977
+    },
+    "base-right": {
+     "trials_to_reach_cori": 11,
+     "reached": true,
+     "slowdown_at_cori_trials_pct": 6.9132174220635445
+    },
+    "base-left": {
+     "trials_to_reach_cori": 30,
+     "reached": true,
+     "slowdown_at_cori_trials_pct": 27.02338109543694
+    },
+    "base-random-0": {
+     "trials_to_reach_cori": 7,
+     "reached": true,
+     "slowdown_at_cori_trials_pct": 6.9132174220635445
+    },
+    "base-random-1": {
+     "trials_to_reach_cori": 2,
+     "reached": true,
+     "slowdown_at_cori_trials_pct": 0.8592234025221357
+    },
+    "base-random-2": {
+     "trials_to_reach_cori": 18,
+     "reached": true,
+     "slowdown_at_cori_trials_pct": 6.691596866123062
+    },
+    "base-random-3": {
+     "trials_to_reach_cori": 4,
+     "reached": true,
+     "slowdown_at_cori_trials_pct": 2.2326876373638616
+    },
+    "base-random-4": {
+     "trials_to_reach_cori": 5,
+     "reached": true,
+     "slowdown_at_cori_trials_pct": 5.575886973516475
+    },
+    "base-random-5": {
+     "trials_to_reach_cori": 22,
+     "reached": true,
+     "slowdown_at_cori_trials_pct": 10.645140227617489
+    },
+    "base-random-6": {
+     "trials_to_reach_cori": 10,
+     "reached": true,
+     "slowdown_at_cori_trials_pct": 6.9132174220635445
+    },
+    "base-random-7": {
+     "trials_to_reach_cori": 1,
+     "reached": true,
+     "slowdown_at_cori_trials_pct": 0.8596037581673377
+    },
+    "base-random-8": {
+     "trials_to_reach_cori": 3,
+     "reached": true,
+     "slowdown_at_cori_trials_pct": 0.0
+    },
+    "base-random-9": {
+     "trials_to_reach_cori": 6,
+     "reached": true,
+     "slowdown_at_cori_trials_pct": 12.147798596614457
+    }
+   }
+  }
+ ]
+}

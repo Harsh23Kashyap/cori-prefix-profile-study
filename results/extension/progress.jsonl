@@ -1,0 +1,6 @@
+{"trace": "bfs_128k", "ok": true, "returncode": 0, "seconds": 5.522}
+{"trace": "bptree_100k", "ok": true, "returncode": 0, "seconds": 6.175}
+{"trace": "cpd_10000", "ok": true, "returncode": 0, "seconds": 12.703}
+{"trace": "kmeans_5000", "ok": true, "returncode": 0, "seconds": 4.379}
+{"trace": "lud_512", "ok": true, "returncode": 0, "seconds": 5.612}
+{"trace": "pennant_leblanc", "ok": true, "returncode": 0, "seconds": 3.456}

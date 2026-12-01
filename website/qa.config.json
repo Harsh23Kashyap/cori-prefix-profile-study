@@ -1,0 +1,17 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["study-021-prefs"],
+  "steps": [
+    {"name": "select bptree_100k reactive", "actions": [{"click": "[data-case=bptree_100k-history]"}], "expect": [{"text": ["#sheet", "bptree_100k"]}, {"text": ["#sheet", "3\\.06%"]}, {"text": ["#sheet", "C16"]}]},
+    {"name": "compare with cpd_10000 predictive", "actions": [{"select": ["#compare-with", "cpd_10000-oracle"]}], "expect": [{"text": ["#compare", "14\\.79"]}]},
+    {"name": "arrow key moves the case", "actions": [{"focus": "[data-case=bptree_100k-history]"}, {"press": "ArrowDown"}], "expect": [{"text": ["#sheet", "cpd_10000"]}, {"text": ["#sheet", "0\\.88%"]}]},
+    {"name": "open methods and limits", "actions": [{"click": "#methods summary"}], "expect": [{"visible": "#methods[open] .body p"}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "paused"]}]},
+  "export": {"trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "colorSchemes": ["dark"],
+  "minTabStops": 8
+}

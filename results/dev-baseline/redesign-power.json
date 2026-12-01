@@ -1,0 +1,33 @@
+{
+ "unit": "trace (mean of the 2 schedulers)",
+ "dev_trace_means_pp": {
+  "backprop_10000": -4.236753560087913,
+  "hotspot_256": 1.1584267644961121
+ },
+ "dev_trace_sd_pp": 3.814968593237603,
+ "margin_pp": 5.0,
+ "by_cohort_size": {
+  "3": {
+   "ci90_halfwidth_pp": 6.431513581226638,
+   "mde_80pct_power_pp": 8.768443687281934
+  },
+  "4": {
+   "ci90_halfwidth_pp": 4.48831054994404,
+   "mde_80pct_power_pp": 6.353830192037228
+  },
+  "5": {
+   "ci90_halfwidth_pp": 3.6374176110141687,
+   "mde_80pct_power_pp": 5.242863188858602
+  },
+  "6": {
+   "ci90_halfwidth_pp": 3.138270628820599,
+   "mde_80pct_power_pp": 4.571128682674172
+  },
+  "7": {
+   "ci90_halfwidth_pp": 2.801655599927888,
+   "mde_80pct_power_pp": 4.10803746999205
+  }
+ },
+ "smallest_cohort_with_mde_within_margin": 6,
+ "note": "SD from 2 development traces only; t quantiles from standard tables"
+}

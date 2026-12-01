@@ -1,0 +1,16 @@
+{
+ "label": "protocol",
+ "sealed_at": "2026-12-01T13:36:10+0530",
+ "files": {
+  "PROTOCOL.md": "befc24e5acd972bf8cca49b913351bfa53ad1448c6538ddc8c6ce91a0e921fd2",
+  "environment/pyproject.toml": "1323b66db802bfb8a22ac5096ef3aefafb4ce26c2440f199a451b761aa737e14",
+  "environment/uv.lock": "1c84014951335ffbdb77b4a8f6eccfc1e93cc2c1dd4d72b0da38df450ef53713",
+  "scripts/analyze_extension.py": "47a1defab633c4fcf79464373bf906aec69bd19876935f316e31a5b8fcefeb7b",
+  "scripts/run_extension.py": "4748bdc6650354d4d09eeb920dc5595b7ec45193e7468f36379f53424d2d14c4",
+  "src/cori_repro/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "src/cori_repro/experiment.py": "458c5e2612ae7c02dc661fc5cbe30611836eda8bad012215e6b0eb68d0fda444",
+  "src/cori_repro/sim.py": "602bbc8abd6061743230954cb8f3636d12f103356f3128256e3ac5027cdd2f4b",
+  "src/cori_repro/tuning.py": "d8a44df50fc5ace6b3c446714de3653c105f9c864f9d0774353a072aa5269892",
+  "tests/test_cori_repro.py": "ac6ff0a2b47d6c3594eb108a4d5f7b3cabde3a85bf2dbf1e041fb1a655d9e711"
+ }
+}
